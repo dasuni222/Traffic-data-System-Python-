@@ -3,7 +3,27 @@ import csv
 from collections import defaultdict
 
 
+def get_valied_date_input():
+ 
+#Enter the valied date
+    day, month, year = 0, 0, 0
+    while not (1 <= day <= 31) or not (1 <= month <= 12) or not (2000 <= year <= 2024):
+        try:
+            day = int(input("Enter the day (DD): "))
+            month = int(input("Enter the month (MM): "))
+            year = int(input("Enter the year (YYYY): "))
+            if not (1 <= day <= 31):
+                print("Day must be between 1 and 31!")
+            if not (1 <= month <= 12):
+                print("Month must be between 1 and 12!")
+            if not (2000 <= year <= 2024):
+                print("Year must be between 2000 and 2024!")
+        except ValueError:
+            print("Invalid input! Please enter integers.")
+    return day, month, year
 
+
+def process_file(file_path):
 
 #Compute outcomes
     outcomes = defaultdict(lambda: defaultdict(int))
